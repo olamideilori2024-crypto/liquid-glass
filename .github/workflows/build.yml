@@ -1,0 +1,20 @@
+name: Build Tweak
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/theos/theos:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build package
+        run: |
+          export THEOS=/opt/theos
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidGlassDock-deb
+          path: packages/*.deb

@@ -1,0 +1,9 @@
+Package: com.olamide.liquidglassdock
+Name: LiquidGlassDock
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: Liquid Glass Dock for iPhone X
+Maintainer: Olamide
+Author: Olamide
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
