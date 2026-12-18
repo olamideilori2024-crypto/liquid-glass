@@ -5,14 +5,17 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container: ghcr.io/theos/theos:latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build package
+      - name: Install Theos
         run: |
-          export THEOS=/opt/theos
-          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          brew install ldid dpkg
+          export THEOS=$HOME/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+      - name: Build package
+        run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
       - name: Upload deb
         uses: actions/upload-artifact@v4
         with:
